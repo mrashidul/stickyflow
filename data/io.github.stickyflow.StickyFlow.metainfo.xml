@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.stickyflow.StickyFlow</id>
+  <name>StickyFlow</name>
+  <summary>Capture Ideas. Stay Organised.</summary>
+  <developer id="rashidul"><name>Rashidul</name></developer>
+  <description><p>A local-first sticky notes application for the GNOME desktop.</p></description>
+  <launchable type="desktop-id">io.github.stickyflow.StickyFlow.desktop</launchable>
+  <categories><category>Utility</category><category>Office</category></categories>
+  <releases><release version="0.2.0" date="2026-12-24"/></releases>
+</component>

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=StickyFlow
+Comment=Capture Ideas. Stay Organised.
+Exec=stickyflow
+Icon=io.github.stickyflow.StickyFlow
+Terminal=false
+Categories=Utility;Office;GTK;
+Keywords=notes;sticky;todo;reminders;
+StartupNotify=true
