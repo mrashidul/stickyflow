@@ -17,20 +17,20 @@ Ubuntu 24.04 or newer is recommended. Dependencies: `python3`, `python3-gi`, `py
 
 ```sh
 sudo apt install python3 python3-gi python3-cairo gir1.2-gtk-4.0 gir1.2-adw-1 gir1.2-pango-1.0
-./install.sh
+sh install.sh
 ~/.local/bin/stickyflow
 ```
 
 Build and install the Debian package:
 
 ```sh
-packaging/debian/build-deb.sh
+sh packaging/debian/build-deb.sh
 sudo apt install ./dist/stickyflow_0.2.0_all.deb
 ```
 
 The Flatpak manifest is `packaging/flatpak/io.github.stickyflow.StickyFlow.yml`. It requires Flatpak Builder and the GNOME 47 runtime and SDK. Those tools were unavailable in the development environment, so the manifest has not been validated with a Flatpak build.
 
-Uninstall a source install with `./uninstall.sh`; your notes are retained. Uninstall the Debian package with `sudo apt remove stickyflow`.
+Uninstall a source install with `sh uninstall.sh`; your notes are retained. Uninstall the Debian package with `sudo apt remove stickyflow`.
 
 ## User guide
 
