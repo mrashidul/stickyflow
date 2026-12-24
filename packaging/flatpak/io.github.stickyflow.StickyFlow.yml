@@ -1,0 +1,24 @@
+app-id: io.github.stickyflow.StickyFlow
+runtime: org.gnome.Platform
+runtime-version: '47'
+sdk: org.gnome.Sdk
+command: stickyflow
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --talk-name=org.freedesktop.Notifications
+  - --filesystem=xdg-documents:ro
+modules:
+  - name: stickyflow
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 packaging/flatpak/stickyflow /app/bin/stickyflow
+      - cp -r stickyflow /app/lib/stickyflow
+      - find /app/lib/stickyflow -type d -name __pycache__ -prune -exec rm -rf {} +
+      - install -Dm644 data/io.github.stickyflow.StickyFlow.desktop /app/share/applications/io.github.stickyflow.StickyFlow.desktop
+      - install -Dm644 data/io.github.stickyflow.StickyFlow.metainfo.xml /app/share/metainfo/io.github.stickyflow.StickyFlow.metainfo.xml
+      - install -Dm644 data/icons/io.github.stickyflow.StickyFlow.svg /app/share/icons/hicolor/scalable/apps/io.github.stickyflow.StickyFlow.svg
+    sources:
+      - type: dir
+        path: ../..

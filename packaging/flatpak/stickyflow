@@ -1,0 +1,3 @@
+#!/bin/sh
+export PYTHONPATH=/app/lib
+exec python3 -m stickyflow "$@"
