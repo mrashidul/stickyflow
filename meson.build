@@ -1,0 +1,8 @@
+project('stickyflow', version: '0.2.0')
+python = import('python').find_installation('python3')
+install_subdir('stickyflow', install_dir: get_option('datadir') / 'stickyflow', exclude_directories: ['__pycache__'])
+install_data('data/io.github.stickyflow.StickyFlow.desktop', install_dir: get_option('datadir') / 'applications')
+install_data('data/io.github.stickyflow.StickyFlow.metainfo.xml', install_dir: get_option('datadir') / 'metainfo')
+install_data('data/icons/io.github.stickyflow.StickyFlow.svg', install_dir: get_option('datadir') / 'icons/hicolor/scalable/apps')
+configure_file(input: 'packaging/meson/stickyflow.in', output: 'stickyflow', configuration: {'DATADIR': get_option('prefix') / get_option('datadir')}, install: true, install_dir: get_option('bindir'))
+test('storage and services', python, args: ['-m', 'unittest', 'discover', '-s', 'tests', '-v'], workdir: meson.current_source_dir())
